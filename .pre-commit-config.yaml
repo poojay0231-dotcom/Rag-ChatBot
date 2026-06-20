@@ -1,0 +1,36 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.1
+    hooks:
+      - id: ruff
+        name: ruff lint
+        description: "Lint Python files with ruff"
+        stages: [pre-commit]
+        args: [--fix]
+      - id: ruff-format
+        name: ruff format
+        description: "Format Python files with ruff"
+        stages: [pre-commit]
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.15.0
+    hooks:
+      - id: mypy
+        name: mypy type check
+        description: "Type-check Python files with mypy"
+        stages: [pre-commit]
+        language: system
+        types: [python]
+        exclude: ^tests/
+        args: [--ignore-missing-imports]
+
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest unit tests
+        description: "Run unit tests with pytest"
+        stages: [pre-commit]
+        language: system
+        entry: pytest
+        types: [python]
+        pass_filenames: false
